@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>손글씨 애니메이션 만들기</title>
+<meta name="description" content="종이에 쓴 손글씨를 사진으로 올리면 글씨만 남겨 GIF·영상으로 만들어 줍니다. 사진은 서버로 전송되지 않고 내 브라우저에서만 처리됩니다.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>손글씨 애니메이션 만들기</h1>
+    <p class="lead">종이에 쓴 글씨를 사진으로 올리면, 글씨만 남기고 <b>쓰는 모습의 짧은 GIF·영상</b>으로 만들어 줍니다.</p>
+    <p class="priv">🔒 사진은 서버로 보내지 않고 <b>이 브라우저 안에서만</b> 처리됩니다.</p>
+  </header>
+
+  <section class="card" id="stepUpload">
+    <h2>1. 사진 올리기</h2>
+    <label class="drop" id="drop" for="file">
+      <span class="big">📷 사진을 끌어다 놓거나 눌러서 선택</span>
+      <span class="small">폰에서는 바로 카메라로 찍을 수 있습니다. 종이가 화면을 꽉 채우고 밝게(그림자 적게) 찍을수록 잘 됩니다.</span>
+      <input id="file" type="file" accept="image/*">
+    </label>
+    <div class="row"><button class="ghost" id="sample" type="button">샘플로 해보기</button><span class="small" id="msg" role="status"></span></div>
+  </section>
+
+  <section class="card" id="stepEdit" hidden>
+    <h2>2. 다듬기</h2>
+    <div class="stage">
+      <div class="view">
+        <canvas id="stage" aria-label="결과 미리보기"></canvas>
+        <div class="bar">
+          <button id="replay" type="button">▶ 다시 재생</button>
+          <label class="chk"><input type="checkbox" id="showOrig"> 원본 사진 보기</label>
+        </div>
+        <canvas id="orig" hidden aria-label="원본 사진"></canvas>
+      </div>
+      <div class="ctl">
+        <label>글씨 잡는 정도 <output id="oSens"></output>
+          <input type="range" id="sens" min="0" max="100" value="55"></label>
+        <p class="hint">글씨가 빠지면 올리고, 종이 얼룩이 같이 나오면 내리세요.</p>
+        <label>글씨 색 <input type="color" id="ink" value="#1b2a6b"></label>
+        <label>배경
+          <select id="bgMode"><option value="white">흰색</option><option value="paper">종이색</option><option value="custom">직접 고르기</option><option value="clear">투명 (GIF·PNG만)</option></select>
+          <input type="color" id="bg" value="#ffffff" hidden></label>
+        <label>움직임
+          <select id="mode"><option value="pen">글자를 차례로 쓰듯 (펜 표시)</option><option value="line">한 줄씩 쓸어서</option><option value="fade">차례로 번지듯</option></select></label>
+        <label>쓰는 시간 <output id="oDur"></output>
+          <input type="range" id="dur" min="1" max="12" step="0.5" value="3"></label>
+        <label>크기
+          <select id="size"><option value="480">작게 (480)</option><option value="720" selected>보통 (720)</option><option value="1080">크게 (1080)</option></select></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="stepSave" hidden>
+    <h2>3. 저장하기</h2>
+    <div class="row">
+      <button id="saveGif" type="button">GIF 만들기</button>
+      <button id="saveVideo" type="button">영상 만들기</button>
+      <button id="savePng" class="ghost" type="button">글씨만 PNG (투명)</button>
+    </div>
+    <div class="prog" id="prog" hidden><div id="progBar"></div></div>
+    <p class="small" id="saveMsg" role="status"></p>
+    <div id="result"></div>
+  </section>
+
+  <footer class="small">
+    사진은 저장되거나 전송되지 않습니다. 결과 파일은 만든 뒤 직접 내려받아야 남습니다.
+    <a href="https://github.com/" id="repoLink" hidden>소스</a>
+  </footer>
+</main>
+<script src="ink.js"></script>
+<script src="gif.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
