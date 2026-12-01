@@ -76,12 +76,22 @@
     ctx.fillStyle = `rgb(${ink[0]},${ink[1]},${ink[2]})`;
     ctx.beginPath(); ctx.arc(pen.x, pen.y, Math.max(3, r.h * 0.018), 0, 6.2832); ctx.fill();
   }
+  // 기본은 한 번만 재생하고 완성된 글씨에서 멈춘다. "반복 재생"을 켜면 계속 돈다.
   function restart() { cancelAnimationFrame(state.raf); state.t0 = performance.now(); loop(); }
   function loop() {
-    const dur = params().dur * 1000, hold = 1200, t = (performance.now() - state.t0) % (dur + hold);
-    paint(Math.min(1, t / dur));
-    state.raf = requestAnimationFrame(loop);
+    const dur = params().dur * 1000, hold = 1200, el = performance.now() - state.t0;
+    if ($('repeat').checked) {
+      paint(Math.min(1, (el % (dur + hold)) / dur));
+      state.raf = requestAnimationFrame(loop);
+    } else if (el < dur) {
+      paint(el / dur);
+      state.raf = requestAnimationFrame(loop);
+    } else {
+      paint(1); state.raf = 0; // 끝: 더 그리지 않는다
+    }
   }
+  // 멈춰 있을 때 색·배경만 바뀐 경우: 다시 재생하지 않고 완성 장면만 다시 그린다
+  function refresh() { if (state.raf) return; paint(1); }
 
   /* ---------- 저장: GIF ---------- */
   const tick = () => new Promise(r => setTimeout(r, 0));
@@ -202,9 +212,10 @@
     $('size').addEventListener('change', () => schedule(0));
     $('mode').addEventListener('change', () => { if (state.res) { state.tl = Ink.buildTimeline(state.res, params().mode); restart(); } });
     $('dur').addEventListener('input', () => { $('oDur').textContent = $('dur').value + '초'; restart(); });
-    $('ink').addEventListener('input', () => { if (state.res) restart(); });
-    $('bgMode').addEventListener('change', () => { $('bg').hidden = $('bgMode').value !== 'custom'; });
-    $('bg').addEventListener('input', () => { if (state.res) restart(); });
+    $('ink').addEventListener('input', refresh);
+    $('bgMode').addEventListener('change', () => { $('bg').hidden = $('bgMode').value !== 'custom'; refresh(); });
+    $('bg').addEventListener('input', refresh);
+    $('repeat').addEventListener('change', () => { if ($('repeat').checked) restart(); });
     $('replay').addEventListener('click', restart);
     $('showOrig').addEventListener('change', e => { $('orig').hidden = !e.target.checked; });
     $('saveGif').addEventListener('click', saveGif);

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>손글씨 애니메이션 만들기</title>
 <meta name="description" content="종이에 쓴 손글씨를 사진으로 올리면 글씨만 남겨 GIF·영상으로 만들어 줍니다. 사진은 서버로 전송되지 않고 내 브라우저에서만 처리됩니다.">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <main class="wrap">
@@ -32,7 +32,8 @@
         <canvas id="stage" aria-label="결과 미리보기"></canvas>
         <div class="bar">
           <button id="replay" type="button">▶ 다시 재생</button>
-          <label class="chk"><input type="checkbox" id="showOrig"> 원본 사진 보기</label>
+          <span class="chks"><label class="chk"><input type="checkbox" id="repeat"> 반복 재생</label>
+          <label class="chk"><input type="checkbox" id="showOrig"> 원본 사진 보기</label></span>
         </div>
         <canvas id="orig" hidden aria-label="원본 사진"></canvas>
       </div>
@@ -71,8 +72,8 @@
     <a href="https://github.com/" id="repoLink" hidden>소스</a>
   </footer>
 </main>
-<script src="ink.js"></script>
-<script src="gif.js"></script>
-<script src="app.js"></script>
+<script src="ink.js?v=2"></script>
+<script src="gif.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
